@@ -42,7 +42,7 @@
 
 	<ItemGroup>
 		<None Remove=".gitignore" />
-		<None Remove="Management\Drivers\Forms\frmAddNewDriver.Designer.cs~RFc6932bb.TMP" />
+		<None Remove="Forms\Management\Drivers\Forms\frmAddNewDriver.Designer.cs~RFc6932bb.TMP" />
 	</ItemGroup>
 
 	<ItemGroup>

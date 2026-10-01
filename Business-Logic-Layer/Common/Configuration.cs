@@ -6,7 +6,7 @@ namespace DVLD.BLL.Configuration
     {
         public static void Initialize(string connectionString)
         {
-            Settings.ConnectionString = connectionString;
+            //Settings.ConnectionString = connectionString;
         }
     }
 }

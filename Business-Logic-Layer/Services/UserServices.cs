@@ -94,7 +94,7 @@ namespace DVLD.BLL.Services
         {
             if (dto == null)
                 return OperationResult<int>.Failure(ErrorCode.ValidationError, "User data cannot be null.");
-            if (!string.IsNullOrEmpty(dto.Password))
+            if (string.IsNullOrEmpty(dto.Password))
                 return OperationResult<int>.Failure(ErrorCode.BadRequest, "New password cannot be null or empty.");
 
             if (!IsPasswordValid(dto.Password))
@@ -231,7 +231,10 @@ namespace DVLD.BLL.Services
             {
                 return OperationResult<bool>.Failure(ErrorCode.Conflict, "Username already exists for another user.");
             }
-
+            if (await IsPersonLinkedToUserAsync(dto.PersonID))
+            {
+                return OperationResult<bool>.Failure(ErrorCode.Conflict, "This person already has an account.");
+            }
             bool isUpdated = await _userRepo.UpdateAsync(MapToEntity(dto));
 
             if (!isUpdated)
